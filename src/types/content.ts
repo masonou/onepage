@@ -53,6 +53,8 @@ export type PackageItem = {
   description: string;
   includesLabel: string;
   includes: string[];
+  contentCondition?: string;
+  recommendedLabel?: string;
 };
 
 export type PackagesContent = {

@@ -1,6 +1,16 @@
 import { sectionIds, siteConfig } from "../site";
 import type { SiteContent } from "../../types/content";
 
+const websiteFeatures = [
+  "2 pages",
+  "Modern design",
+  "Works well on phones, tablets and computers",
+  "One language (English)",
+  "Simple ways for customers to get in touch",
+  "Domain registration for the first year (basic cost around €20/year)",
+  "Two rounds of revisions",
+];
+
 export const enContent: SiteContent = {
   locale: "en",
   metadata: {
@@ -38,23 +48,24 @@ export const enContent: SiteContent = {
     description: "",
     packages: [
       {
-        name: "The essentials package",
-        price: "€850",
-        bestFor:
-          "Ideal for small and medium-sized businesses and self-employed professionals",
-        description: "",
+        name: "Basic",
+        price: "€450",
+        bestFor: "",
+        description:
+          "You provide all the website content or I draft the copy with AI for you to review and approve.",
+        contentCondition: "",
         includesLabel: "INCLUDES",
-        includes: [
-          "Advice on what to build",
-          "Up to 2 pages",
-          "Modern design",
-          "Works well on phones, tablets and computers",
-          "One language (English)",
-          "Clear information about your business",
-          "Simple ways for customers to get in touch",
-          "Domain registration for the first year (basic cost around €20/year)",
-          "Two rounds of revisions",
-        ],
+        includes: websiteFeatures,
+      },
+      {
+        name: "Complete",
+        price: "€850",
+        bestFor: "",
+        description:
+          "I research your business and competitors, work out what should be included and how to structure it, and I deliver a complete website for your review.",
+        recommendedLabel: "Recommended",
+        includesLabel: "INCLUDES",
+        includes: ["Everything included in Basic but.."],
       },
       {
         name: "Need more?",

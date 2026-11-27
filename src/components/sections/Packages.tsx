@@ -14,20 +14,27 @@ export function Packages({ content }: PackagesProps) {
       title={content.title}
       description={content.description}
     >
-      <div className="grid gap-5 xl:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
         {content.packages.map((item) => (
-          <Card key={item.name} className="flex h-full flex-col gap-6 p-8" tone="plain">
+          <Card
+            key={item.name}
+            className={`flex h-full flex-col gap-6 p-8 ${item.recommendedLabel ? "border-accent ring-1 ring-accent" : ""}`}
+            tone="plain"
+          >
             <div className="space-y-3">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <h3 className="text-2xl font-semibold tracking-tight text-foreground">
-                    {item.name}
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-muted">{item.bestFor}</p>
-                </div>
-                <p className="text-lg font-semibold text-accent">{item.price}</p>
-              </div>
-              <p className="text-base leading-7 text-muted">{item.description}</p>
+              {item.recommendedLabel ? (
+                <span className="inline-block rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">
+                  {item.recommendedLabel}
+                </span>
+              ) : null}
+              <h3 className="text-2xl font-semibold leading-tight tracking-tight text-foreground">
+                {item.name}
+              </h3>
+              {item.bestFor ? <p className="text-sm leading-6 text-muted">{item.bestFor}</p> : null}
+              {item.price ? <p className="text-lg font-semibold text-accent">{item.price}</p> : null}
+              {item.contentCondition ? (
+                <p className="text-base font-bold leading-7 text-foreground">{item.contentCondition}</p>
+              ) : null}
             </div>
 
             <div className="space-y-3">
@@ -45,12 +52,13 @@ export function Packages({ content }: PackagesProps) {
                   </li>
                 ))}
               </ul>
+              {item.description ? <p className="text-base leading-7 text-foreground">{item.description}</p> : null}
             </div>
           </Card>
         ))}
       </div>
 
-      <p className="mt-8 max-w-4xl text-sm leading-7 text-muted">{content.note}</p>
+      {content.note ? <p className="mt-8 max-w-4xl text-sm leading-7 text-muted">{content.note}</p> : null}
     </Section>
   );
 }

@@ -4,7 +4,7 @@ import { Contact } from "./sections/Contact";
 import { Examples } from "./sections/Examples";
 import { Hero } from "./sections/Hero";
 import { Packages } from "./sections/Packages";
-import { Problem } from "./sections/Problem";
+// import { Problem } from "./sections/Problem";
 import { Process } from "./sections/Process";
 import { WhyUs } from "./sections/WhyUs";
 import type { SiteContent } from "../types/content";
@@ -19,10 +19,11 @@ export function MarketingPage({ content }: MarketingPageProps) {
       <Header content={content.header} />
       <main className="flex-1">
         <Hero content={content.hero} />
-        {content.problem && <Problem content={content.problem} />}
+        <Examples content={content.examples} />
+
+        {/* {content.problem && <Problem content={content.problem} />} */}
         <Process content={content.process} />
         <Packages content={content.packages} />
-        <Examples content={content.examples} />
         <WhyUs
           content={content.whyUs}
           whatsappCtaLabel={content.contact.whatsappCtaLabel}

@@ -49,19 +49,21 @@ export type ProblemContent = {
 export type PackageItem = {
   name: string;
   price: string;
-  bestFor: string;
   description: string;
-  includesLabel: string;
-  includes: string[];
-  contentCondition?: string;
+  intro?: string;
   recommendedLabel?: string;
 };
 
 export type PackagesContent = {
   title: string;
-  description: string;
   packages: PackageItem[];
-  note: string;
+  sharedLabel: string;
+  sharedFeatures: string[];
+  extras: {
+    title: string;
+    label: string;
+    features: string[];
+  };
 };
 
 export type ProcessStep = {

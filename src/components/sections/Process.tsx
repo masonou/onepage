@@ -1,36 +1,44 @@
-import { Card } from "../ui/Card";
-import { Section } from "../ui/Section";
+import { Container } from "../ui/Container";
 import { sectionIds } from "../../lib/site";
 import type { ProcessContent } from "../../types/content";
 
-type ProcessProps = {
-  content: ProcessContent;
-};
-
-export function Process({ content }: ProcessProps) {
+export function Process({ content }: { content: ProcessContent }) {
   return (
-    <Section id={sectionIds.process} title={content.title} tone="tint">
-      <ol className="grid gap-5 lg:grid-cols-2 xl:grid-cols-4">
-        {content.steps.map((step, index) => (
-          <li key={step.title}>
-            <Card className="flex h-full flex-col gap-4 p-7" tone="plain">
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-accent text-sm font-semibold text-white">
+    <section
+      id={sectionIds.process}
+      className="scroll-mt-28 bg-surface py-16 sm:py-20"
+    >
+      <Container className="grid items-start gap-10 lg:grid-cols-[2fr_3fr] lg:gap-20">
+        <div>
+          <h2 className="font-display text-4xl leading-tight tracking-tight sm:text-5xl">
+            {content.title}
+          </h2>
+          {/* <p className="mt-4 max-w-md text-base leading-8 text-muted">{content.description}</p> */}
+        </div>
+        <ol>
+          {content.steps.map((step, index) => (
+            <li
+              key={step.title}
+              className="relative grid grid-cols-[2.75rem_1fr] gap-4 pb-8 before:absolute before:inset-y-0 before:left-5.5 before:w-px before:bg-accent last:pb-0 last:before:hidden sm:gap-6"
+            >
+              <span
+                aria-hidden="true"
+                className="relative grid size-11 place-items-center rounded-full bg-accent text-sm font-semibold text-white"
+              >
                 {index + 1}
               </span>
-              <div className="space-y-3">
-                <h3 className="text-lg font-semibold text-foreground">
+              <div className="pt-2">
+                <h3 className="text-lg font-semibold leading-7">
                   {step.title}
                 </h3>
-                <p className="text-sm leading-7 text-muted">
+                <p className="mt-1 text-base leading-7 text-muted">
                   {step.description}
                 </p>
               </div>
-            </Card>
-          </li>
-        ))}
-      </ol>
-      <br></br>
-      {content.description}
-    </Section>
+            </li>
+          ))}
+        </ol>
+      </Container>
+    </section>
   );
 }

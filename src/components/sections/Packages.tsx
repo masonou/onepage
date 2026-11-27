@@ -3,62 +3,70 @@ import { Section } from "../ui/Section";
 import { sectionIds } from "../../lib/site";
 import type { PackagesContent } from "../../types/content";
 
-type PackagesProps = {
-  content: PackagesContent;
-};
-
-export function Packages({ content }: PackagesProps) {
+function FeatureList({ features }: { features: string[] }) {
   return (
-    <Section
-      id={sectionIds.packages}
-      title={content.title}
-      description={content.description}
-    >
-      <div className="grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
-        {content.packages.map((item) => (
-          <Card
-            key={item.name}
-            className={`flex h-full flex-col gap-6 p-8 ${item.recommendedLabel ? "border-accent ring-1 ring-accent" : ""}`}
-            tone="plain"
-          >
-            <div className="space-y-3">
-              {item.recommendedLabel ? (
-                <span className="inline-block rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">
-                  {item.recommendedLabel}
-                </span>
-              ) : null}
-              <h3 className="text-2xl font-semibold leading-tight tracking-tight text-foreground">
-                {item.name}
-              </h3>
-              {item.bestFor ? <p className="text-sm leading-6 text-muted">{item.bestFor}</p> : null}
-              {item.price ? <p className="text-lg font-semibold text-accent">{item.price}</p> : null}
-              {item.contentCondition ? (
-                <p className="text-base font-bold leading-7 text-foreground">{item.contentCondition}</p>
-              ) : null}
-            </div>
+    <ul className="mt-4 grid gap-x-10 gap-y-2 sm:grid-cols-2">
+      {features.map((feature) => (
+        <li
+          key={feature}
+          className="flex items-baseline gap-3 text-sm leading-7"
+        >
+          <span
+            aria-hidden="true"
+            className="size-2 shrink-0 rounded-full bg-accent"
+          />
+          {feature}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-            <div className="space-y-3">
-              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">
-                {item.includesLabel}
-              </p>
-              <ul className="space-y-3">
-                {item.includes.map((feature) => (
-                  <li
-                    key={feature}
-                    className="flex items-start gap-3 text-sm leading-7 text-foreground"
-                  >
-                    <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-accent" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-              {item.description ? <p className="text-base leading-7 text-foreground">{item.description}</p> : null}
+export function Packages({ content }: { content: PackagesContent }) {
+  return (
+    <Section id={sectionIds.packages} title={content.title}>
+      <div className="grid gap-5 md:grid-cols-2">
+        {content.packages.map((plan) => (
+          <Card
+            key={plan.name}
+            tone={plan.recommendedLabel ? "accent" : "plain"}
+            className="p-6 sm:p-8"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+              <h3 className="text-2xl font-semibold leading-tight tracking-tight">
+                {plan.name}
+              </h3>
+              {plan.recommendedLabel && (
+                <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-accent">
+                  {plan.recommendedLabel}
+                </span>
+              )}
             </div>
+            <p
+              className={`mt-4 text-5xl font-semibold tracking-tight tabular-nums sm:text-6xl ${plan.recommendedLabel ? "text-white" : "text-accent"}`}
+            >
+              {plan.price}
+            </p>
+            {/* {plan.intro && <p className="mt-4 font-semibold leading-7">{plan.intro}</p>} */}
+            <p className="mt-3 text-base leading-7">{plan.description}</p>
           </Card>
         ))}
       </div>
-
-      {content.note ? <p className="mt-8 max-w-4xl text-sm leading-7 text-muted">{content.note}</p> : null}
+      <div className="mt-8 sm:mt-10">
+        <h3 className="text-xl font-semibold tracking-tight">
+          {content.sharedLabel}
+        </h3>
+        <FeatureList features={content.sharedFeatures} />
+      </div>
+      <div className="mt-8 border-t border-border pt-6">
+        <h3 className="text-xl font-semibold tracking-tight">
+          {content.extras.title}
+        </h3>
+        <p className="mt-3 text-xs font-semibold tracking-[0.16em] text-muted">
+          {content.extras.label}
+        </p>
+        <FeatureList features={content.extras.features} />
+      </div>
     </Section>
   );
 }
